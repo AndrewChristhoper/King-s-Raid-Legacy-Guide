@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King's Raid – Legacy Guide Archive</title>
+<style>
+  :root{
+    --bg:#0f1117;--panel:#181b24;--panel2:#20242f;--text:#e6e6eb;--muted:#9aa0ad;
+    --gold:#e8b649;--phys:#ff7a59;--mag:#7aa2ff;--sup:#5fd38d;--tank:#c9a0ff;--any:#d0d0d0;
+    --border:#2b3040;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  header{background:linear-gradient(135deg,#2a1d07,#141824 60%);padding:28px 20px 18px;border-bottom:1px solid var(--border)}
+  header h1{margin:0;font-size:28px;color:var(--gold);letter-spacing:.5px}
+  header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  nav{position:sticky;top:0;z-index:10;background:#12151d;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px}
+  nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+  nav button:hover{color:var(--text);background:var(--panel)}
+  nav button.active{color:#111;background:var(--gold);font-weight:600}
+  main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+  section{display:none}
+  section.active{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  h2{color:var(--gold);margin-top:0;border-bottom:1px solid var(--border);padding-bottom:6px}
+  h3{margin:22px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .note{background:#2a2410;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;color:#f1e4bf;font-size:14px;margin:12px 0}
+  .warn{background:#2a1515;border-left:4px solid #ff6b6b;padding:10px 14px;border-radius:6px;color:#f4caca;font-size:14px;margin:12px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;text-transform:uppercase;letter-spacing:.4px}
+  .t-phys{background:rgba(255,122,89,.15);color:var(--phys);border:1px solid rgba(255,122,89,.4)}
+  .t-mag{background:rgba(122,162,255,.15);color:var(--mag);border:1px solid rgba(122,162,255,.4)}
+  .t-any{background:rgba(208,208,208,.1);color:var(--any);border:1px solid rgba(208,208,208,.3)}
+  .t-role{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+  .hero h4{margin:0 0 4px;font-size:17px}
+  .hero p{margin:6px 0 0;font-size:14px;color:#c8cbd3}
+  .tier{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+  .tier-label{flex:0 0 62px;height:62px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#111}
+  .tier-s{background:linear-gradient(135deg,#ffd76a,#e8962f)}
+  .tier-a{background:linear-gradient(135deg,#9fe6b8,#4fb37a)}
+  .tier-b{background:linear-gradient(135deg,#a9c4ff,#6a8ee8)}
+  .tier .grid{flex:1}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--gold)}
+  tr:nth-child(even) td{background:#1b1e28}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+  .filters input{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;min-width:220px}
+  .filters button{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer}
+  .filters button.on{border-color:var(--gold);color:var(--gold)}
+  ul{padding-left:20px} li{margin:4px 0}
+  .team{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .slot{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px}
+  .slot b{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}
+  a{color:var(--mag)}
+  details{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--gold)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+  .portraits{display:flex;gap:6px;float:right;margin:0 0 6px 8px}
+  .portraits img{width:56px;height:56px;border-radius:10px;border:2px solid var(--border);background:#0b0d12;object-fit:cover}
+  .hero::after{content:"";display:block;clear:both}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .gcard{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;cursor:pointer;transition:.15s}
+  .gcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .gcard img.main{width:96px;height:96px;object-fit:contain;border-radius:10px;background:#0b0d12}
+  .gcard .nm{font-weight:600;margin-top:6px}
+  .gcard .cl{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .gcard .uwrow{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:6px;font-size:11px;color:#c8cbd3}
+  .gcard .uwrow img{width:30px;height:30px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.show{display:flex}
+  .modal .box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;max-width:560px;width:100%;padding:20px;max-height:85vh;overflow:auto}
+  .modal .box img{width:110px;height:110px;object-fit:contain;float:left;margin:0 14px 8px 0;background:#0b0d12;border-radius:10px}
+  .modal .uwbox{clear:both;background:var(--panel2);border-radius:10px;padding:10px;margin-top:10px;display:flex;gap:10px}
+  .modal .uwbox img{width:56px;height:56px;float:none;margin:0}
+  .cls-btns button{text-transform:capitalize}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔️ King's Raid — Legacy Guide Archive</h1>
+  <p>Compiled from old community guides (r/Kings_Raid, Fandom wiki, fan blogs & tier lists). Late-game meta snapshot.</p>
+</header>
+
+<nav id="tabs">
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="tier">Meta Tier List</button>
+  <button data-tab="builds">Builds & Gear</button>
+  <button data-tab="trans">Transcendence</button>
+  <button data-tab="teams">Team Templates</button>
+  <button data-tab="raids">Raids & Bosses</button>
+  <button data-tab="modes">Other Content</button>
+  <button data-tab="heroes">All Heroes</button>
+  <button data-tab="artifacts">Artifacts</button>
+  <button data-tab="links">Resources</button>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview" class="active">
+  <h2>Overview</h2>
+  <div class="note">📜 <b>History:</b> King's Raid was developed by Vespa (launched 2017). The original service shut down in early 2025 (downloads/payments stopped Feb 2025, servers off around March 2025). The IP was later picked up by Masangsoft for a revival project (<i>King's Raid RE:VERSE</i>). This page archives the old late-game meta.</div>
+
+  <h3>The 3 Golden Rules of Team Building</h3>
+  <div class="grid">
+    <div class="card"><h4>1️⃣ One Main Dealer</h4><p>Pour your Unique Weapon (UW), Unique Treasures (UT), best gear and runes into <b>one</b> main DPS. Everyone else exists to make that hero hit harder and survive.</p></div>
+    <div class="card"><h4>2️⃣ Never Mix Damage Types</h4><p>Build either a <span class="tag t-phys">Physical</span> or <span class="tag t-mag">Magic</span> team. Defense shreds, amps and buffs are type-specific — a hybrid team roughly halves your value.</p></div>
+    <div class="card"><h4>3️⃣ Supports Win Fights</h4><p>Amp supports (Lavril, Annette, Estelle, etc.) decide how smoothly you clear endgame. Gear them properly — many of their buffs scale off their own stats.</p></div>
+  </div>
+
+  <h3>Standard Team Shape</h3>
+  <div class="card">
+    <b>4-man content (Chapters, Tower, Upper Dungeon, Trials):</b> 1 Tank · 1 Main DPS · 1 Amp/Sub-DPS · 1 Healer/Cleanser<br>
+    <b>8-man content (Dragon Raids, World Bosses):</b> 1 Main DPS · 2 Tanks · 1–2 CC/Sub-DPS · 3–4 Supports/Healers
+  </div>
+</section>
+
+<!-- TIER LIST -->
+<section id="tier">
+  <h2>Late-Game Meta Tier List</h2>
+  <div class="filters">
+    <input id="search" placeholder="🔍 Search hero…">
+    <button data-f="all" class="on">All</button>
+    <button data-f="phys">Physical</button>
+    <button data-f="mag">Magic</button>
+    <button data-f="any">Universal</button>
+  </div>
+
+  <div class="tier"><div class="tier-label tier-s">S+</div>
+    <div class="grid">
+      <div class="card hero" data-type="phys"><h4>Pansirone</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Main DPS</span><p>Beginner-friendly yet hyper-scaling. Excellent at both AoE wave clear and single-target bosses with lower investment than other carries.</p></div>
+      <div class="card hero" data-type="any"><h4>Shakmeh</h4><span class="tag t-any">Universal</span><span class="tag t-role">Tank</span><p>Monster tank in PvE and PvP — huge survivability, crowd control and disruption.</p></div>
+      <div class="card hero" data-type="mag"><h4>Kirze</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Main DPS</span><p>After reworks became an elite late-game magic carry capable of melting content.</p></div>
+      <div class="card hero" data-type="phys"><h4>Estelle</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Buffer</span><p>Premier buff engine — attack speed, cooldown and damage boosts. Fits nearly any physical team.</p></div>
+      <div class="card hero" data-type="phys"><h4>Loman</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Tank / Amp</span><p>King of physical protection: big shields while amplifying physical team damage.</p></div>
+      <div class="card hero" data-type="any"><h4>Fallen Frey*</h4><span class="tag t-any">Universal</span><span class="tag t-role">Priest</span><p>Reported as meta-defining: massive shields, sustained healing and offensive utility for any comp. <i>(*one source cluster — verify)</i></p></div>
+      <div class="card hero" data-type="any"><h4>Cain</h4><span class="tag t-any">PvP</span><span class="tag t-role">Assassin-style DPS</span><p>Arena terror — disrupts and instantly punishes squishy backlines.</p></div>
+    </div>
+  </div>
+
+  <div class="tier"><div class="tier-label tier-a">S</div>
+    <div class="grid">
+      <div class="card hero" data-type="mag"><h4>Lavril</h4><span class="tag t-mag">Magic</span><span class="tag t-any">Universal</span><span class="tag t-role">Priest / Amp</span><p>Converts her own Crit Damage into buffs for the main DPS. Stack Crit DMG on her!</p></div>
+      <div class="card hero" data-type="mag"><h4>Annette</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Support</span><p>Staple of almost all magic PvE: immunity, cleanse, regen and magic amplification.</p></div>
+      <div class="card hero" data-type="mag"><h4>Laudia</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Boss DPS</span><p>Elite single-target boss killer, especially World Boss 1 and Guild Raids.</p></div>
+      <div class="card hero" data-type="mag"><h4>Gremory</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Nuker</span><p>Magic nuke specialist that scales beautifully into late game.</p></div>
+      <div class="card hero" data-type="mag"><h4>Kara</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Boss DPS</span><p>Strong single-target dealer for World Boss 1 scoring.</p></div>
+      <div class="card hero" data-type="mag"><h4>Artemia</h4><span class="tag t-mag">Magic</span><span class="tag t-role">AoE DPS</span><p>Outstanding wave clear and general PvE progression.</p></div>
+      <div class="card hero" data-type="phys"><h4>Yanne</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Dragon DPS</span><p>"Queen of dragon raids" — passive scaling vs dragon enemies.</p></div>
+      <div class="card hero" data-type="phys"><h4>Cecilia</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Main DPS</span><p>Top physical carry for Dragon Raids and World Boss 2.</p></div>
+    </div>
+  </div>
+
+  <div class="tier"><div class="tier-label tier-b">A</div>
+    <div class="grid">
+      <div class="card hero" data-type="phys"><h4>Chase / Rebel Clause</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Bruiser DPS</span><p>Huge sustained damage but need heavy UW investment.</p></div>
+      <div class="card hero" data-type="phys"><h4>Glenwys</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Tank</span><p>Amplifies physical team output and mitigates heavy boss damage.</p></div>
+      <div class="card hero" data-type="phys"><h4>Clause</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Tank</span><p>Free anchor tank; P.Def buffs and slows. Great value at all stages.</p></div>
+      <div class="card hero" data-type="phys"><h4>Phillop</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Tank / Shred</span><p>Physical defense shredder for raids.</p></div>
+      <div class="card hero" data-type="mag"><h4>Jane</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Tank / Amp</span><p>Magic defense shred / amp tank.</p></div>
+      <div class="card hero" data-type="mag"><h4>Aselica</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Tank / Amp</span><p>Excellent magic amp and defense reduction — WB1 staple.</p></div>
+      <div class="card hero" data-type="mag"><h4>Neraxis / Morrah / Sonia</h4><span class="tag t-mag">Magic</span><span class="tag t-role">Tanks</span><p>Magic-team tanks with defense buffs and sustain.</p></div>
+      <div class="card hero" data-type="any"><h4>Lorraine</h4><span class="tag t-any">Universal</span><span class="tag t-role">CC</span><p>Unmatched CC-bar depletion for dragons and bosses.</p></div>
+      <div class="card hero" data-type="any"><h4>Laias</h4><span class="tag t-any">Universal</span><span class="tag t-role">Priest</span><p>Dragon raid staple: big M.Def buffs + mana regen.</p></div>
+      <div class="card hero" data-type="any"><h4>Rephy / Juno</h4><span class="tag t-any">Universal</span><span class="tag t-role">Healer / Cleanse</span><p>Reliable cleanses — vital for Ice/Black dragons.</p></div>
+      <div class="card hero" data-type="phys"><h4>Mediana</h4><span class="tag t-phys">Physical</span><span class="tag t-role">Priest</span><p>Invulnerability timing to survive big hits (WB2).</p></div>
+      <div class="card hero" data-type="any"><h4>Esker</h4><span class="tag t-any">Universal</span><span class="tag t-role">Buffer</span><p>Team-wide ATK and attack-speed buffs.</p></div>
+      <div class="card hero" data-type="phys"><h4>Roi / Crow</h4><span class="tag t-phys">Physical</span><span class="tag t-role">DPS</span><p>Physical options for World Boss 2.</p></div>
+    </div>
+  </div>
+  <div class="warn">⚠️ Tier placements are a synthesis of several old sources that don't always agree, and the meta shifted many times over the game's life. Treat as a late-game snapshot.</div>
+</section>
+
+<!-- BUILDS -->
+<section id="builds">
+  <h2>Builds, Gear, Runes & Artifacts</h2>
+  <div class="note">💡 Getting the right <b>gear lines (substats)</b> matters more than gear tier. Late gear came from Dragon Raids (Black Dragon set for general use) and advanced raids.</div>
+
+  <h3>Gear Lines by Role</h3>
+  <table>
+    <tr><th>Role</th><th>Goal</th><th>Ideal Lines</th></tr>
+    <tr><td><b>Main DPS</b></td><td>Max damage</td><td>ATK %, Crit DMG %, Attack Speed, Crit Chance (cap 100% incl. buffs/perks, then stack ATK & Crit DMG)</td></tr>
+    <tr><td><b>Tank</b></td><td>Survive & protect</td><td>Max HP %, P.Block, M.Block, P.Dodge / M.Dodge (balanced)</td></tr>
+    <tr><td><b>Priest / Support</b></td><td>Scale buffs & heals</td><td>ATK % + Attack Speed (shields/heals scale off ATK)</td></tr>
+    <tr><td><b>Lavril (special)</b></td><td>Pass Crit DMG to carry</td><td>Stack <b>Crit DMG</b> as high as possible</td></tr>
+  </table>
+
+  <h3>Runes</h3>
+  <table>
+    <tr><th>Role</th><th>Weapon (3 slots)</th><th>Main Armor</th><th>Secondary Armor</th></tr>
+    <tr><td><b>Main / Sub DPS</b></td><td>3× ATK % (Ancient). Swap one for Mana/ATK only if mana-starved in PvP</td><td>Crit DMG %</td><td>Crit Chance %</td></tr>
+    <tr><td><b>Tank</b></td><td>P./M. Toughness</td><td>HP % or Block DEF</td><td>Dodge or Block</td></tr>
+    <tr><td><b>Support / Healer</b></td><td>ATK %</td><td>HP %</td><td>MP Recovery (Attack)</td></tr>
+  </table>
+
+  <h3>Artifacts</h3>
+  <div class="grid">
+    <div class="card"><h4>⚔️ For Main DPS</h4><ul>
+      <li><b>Abyssal Crown</b> — big ATK boost to the highest-ATK ally (funnel to carry)</li>
+      <li><b>Book of the Mad</b> — huge Crit DMG, drains mana/sec (high risk/reward)</li>
+      <li><b>Sorcerous Black Dagger / Golden Cat Statue</b> — early/mid-game burst & speed</li>
+    </ul></div>
+    <div class="card"><h4>🛡️ For Tanks / Supports</h4><ul>
+      <li><b>Pocket Watch of Ancient Civilization</b> — cooldown reduction + attack speed; great on supports like Annette</li>
+      <li><b>Solar Stone / Soul Spring Water</b> — utility and early combat advantages</li>
+      <li>See the <b>Artifacts</b> tab for every artifact with its icon & max-level effect</li>
+    </ul></div>
+  </div>
+
+  <h3>Investment Priority</h3>
+  <div class="card"><ol>
+    <li>Main DPS: UW → UT → gear lines → runes → Soul Weapon</li>
+    <li>Core amp support (Lavril / Annette / Estelle)</li>
+    <li>Main tank (HP/Block lines)</li>
+    <li>Healer & secondary supports</li>
+  </ol></div>
+</section>
+
+<!-- TRANSCENDENCE -->
+<section id="trans">
+  <h2>Transcendence (Perks) Guide</h2>
+  <table>
+    <tr><th>Tier</th><th>What it is</th><th>Recommendation</th></tr>
+    <tr><td><b>T1</b></td><td>Universal stat perks</td><td><b>ATK Up</b> for DPS & ATK-scaling supports · <b>HP Up</b> for tanks/frontliners. DEF/Crit Res rarely worth it in PvE.</td></tr>
+    <tr><td><b>T2</b></td><td>Class-shared perks</td><td>DPS: Crit / Crit DMG / ATK nodes for your situation (single target vs AoE). Tanks: <b>damage amp (Experienced Fighter-type)</b> matching your team's damage type + block/toughness. Priests: team healing / ATK / MP nodes.</td></tr>
+    <tr><td><b>T3 / T4</b></td><td>Hero-specific skill perks</td><td>DPS: damage multiplier / mana cost / cooldown perks. Tanks: CC, self-heal, mitigation. Healers: shield size, cleanse, buff strength. Check each hero's wiki page.</td></tr>
+    <tr><td><b>T5</b></td><td>Light vs Dark</td><td><b>Light</b>: usually self stats — good for most carries. <b>Dark</b>: usually changes mechanics / team utility — good for supports, tanks, sub-DPS.</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><h4>DPS template</h4>T1 ATK → T2 Crit/ATK → T3/T4 damage skills → T5 Light (or Dark if utility)</div>
+    <div class="card"><h4>Tank template</h4>T1 HP → T2 Amp + Block/DEF → T3/T4 CC & mitigation → T5 Dark</div>
+    <div class="card"><h4>Healer template</h4>T1 ATK (if heals scale on ATK) or HP → T2 support nodes → T3/T4 buff/heal → T5 Dark</div>
+  </div>
+</section>
+
+<!-- TEAMS -->
+<section id="teams">
+  <h2>Team Templates</h2>
+  <div class="card"><h4><span class="tag t-mag">Magic</span> Core 4-man</h4>
+    <div class="team"><div class="slot"><b>Tank</b>Jane / Aselica / Neraxis</div><div class="slot"><b>Main DPS</b>Kirze / Laudia / Gremory / Artemia</div><div class="slot"><b>Amp</b>Annette</div><div class="slot"><b>Priest</b>Lavril</div></div></div>
+  <div class="card"><h4><span class="tag t-phys">Physical</span> Core 4-man</h4>
+    <div class="team"><div class="slot"><b>Tank</b>Loman / Clause / Glenwys</div><div class="slot"><b>Main DPS</b>Pansirone / Cecilia / Chase</div><div class="slot"><b>Buffer</b>Estelle</div><div class="slot"><b>Priest</b>Lavril / Fallen Frey / Juno</div></div></div>
+  <div class="card"><h4><span class="tag t-mag">Magic</span> 8-man (World Boss 1)</h4>
+    <div class="team"><div class="slot"><b>DPS</b>Laudia / Kara</div><div class="slot"><b>Tank</b>Aselica</div><div class="slot"><b>Tank</b>Morrah</div><div class="slot"><b>Support</b>Annette</div><div class="slot"><b>Priest</b>Lavril</div><div class="slot"><b>Buffer</b>Esker</div><div class="slot"><b>CC</b>Lorraine</div><div class="slot"><b>Priest</b>Fallen Frey / Laias</div></div></div>
+  <div class="card"><h4><span class="tag t-phys">Physical</span> 8-man (World Boss 2 / Dragons)</h4>
+    <div class="team"><div class="slot"><b>DPS</b>Cecilia / Yanne / Roi</div><div class="slot"><b>Tank</b>Loman</div><div class="slot"><b>Tank</b>Clause / Phillop</div><div class="slot"><b>Buffer</b>Estelle</div><div class="slot"><b>Priest</b>Mediana</div><div class="slot"><b>Priest</b>Lavril</div><div class="slot"><b>Cleanse</b>Juno</div><div class="slot"><b>CC</b>Lorraine</div></div></div>
+</section>
+
+<!-- RAIDS -->
+<section id="raids">
+  <h2>Raids & Bosses</h2>
+
+  <details open><summary>🐉 Dragon Raids (8-man / solo)</summary>
+    <ul>
+      <li><b>CC bar:</b> watch the bar under the dragon's HP. Save heavy CC (Lorraine etc.) for when it rears up to breathe — breaking the bar stops the wipe attack.</li>
+      <li><b>Cleanse:</b> Ice & Black dragons spam freezes/debuffs. Always bring Annette, Rephy or Juno.</li>
+      <li><b>Positioning:</b> don't stack melee behind/under the dragon — tail swipes knock back/stun.</li>
+      <li><b>Hard mode:</b> much higher stats and tighter breath windows; tank must be fully geared (HP + block/def lines), plan heal cycles.</li>
+      <li><b>Laias</b> is a dragon staple (M.Def buffs + mana). <b>Yanne</b> excels vs dragons.</li>
+    </ul>
+    <div class="team"><div class="slot"><b>Tanks</b>Clause+Phillop (P) / Neraxis+Morrah (M)</div><div class="slot"><b>DPS</b>Yanne / Cecilia / Laudia / Artemia</div><div class="slot"><b>CC</b>Lorraine</div><div class="slot"><b>Support</b>Annette, Laias, Rephy/Juno, Lavril</div></div>
+  </details>
+
+  <details><summary>🏔️ World Boss 1 — Protianus (Magic weakness)</summary>
+    <ul>
+      <li>Goal: maximum single-target magic burst for score.</li>
+      <li>When he channels his huge laser/wave, drain his CC bar fast to knock him down and avoid a wipe.</li>
+      <li>DPS: Laudia, Kara · Tanks: Aselica, Morrah · Buffers: Annette, Lavril, Esker, (Fallen) Frey.</li>
+    </ul></details>
+
+  <details><summary>🐲 World Boss 2 — Tyrfas (Physical weakness)</summary>
+    <ul>
+      <li>Goal: sustained physical damage + steady cleanses + mitigation.</li>
+      <li>He applies heavy attack-speed slows and physical damage — bring anti-slow and physical mitigation.</li>
+      <li>DPS: Cecilia, Roi, Crow · Tanks: Loman, Clause, Phillop · Support: Mediana (invuln timing), Lavril, Juno.</li>
+    </ul></details>
+
+  <details><summary>⛪ World Boss 3 — Xanadus</summary>
+    <ul>
+      <li>Relies on shields, self-healing and buff wiping.</li>
+      <li><b>Must-have:</b> 100% Recovery Reduction (anti-heal), consistent <b>Dispel</b> to strip shields, frequent cleanses.</li>
+      <li>Use your strongest single-target dealer (either type) with heavy amp supports.</li>
+    </ul></details>
+
+  <details><summary>🏰 Guild Conquest / Guild Raid</summary>
+    <ul>
+      <li>Coordinate targets with your guild — don't waste attempts.</li>
+      <li>Bosses hit very hard: bring guard buffs / mitigation so the backline isn't one-shot by AoE nukes.</li>
+      <li>Learn the enrage timer/HP threshold — save burst and invuln/shields for rage phase.</li>
+      <li>Laudia/Kara-style single-target dealers shine here.</li>
+    </ul></details>
+</section>
+
+<!-- OTHER MODES -->
+<section id="modes">
+  <h2>Other Content Tips</h2>
+  <div class="grid">
+    <div class="card"><h4>🗼 Tower / Trials of Ordeals</h4><p>Bosses have CC-immunity bars that only drop to specific CC. If stuck on a floor, it's usually a gimmick (lethal DoT to cleanse, healing shield to burst) — read the boss skills and bring the counter instead of more ATK.</p></div>
+    <div class="card"><h4>📖 Chapters / Upper Dungeon</h4><p>AoE dealers (Artemia, Pansirone) make farming fast. Use one consistent 4-man team of your main damage type.</p></div>
+    <div class="card"><h4>⚔️ Arena (PvP)</h4><p>Cain-style backline assassins and tanky disruptors (Shakmeh) dominate. Mana runes on DPS can help if starved.</p></div>
+    <div class="card"><h4>🎒 Beginner Priorities</h4><p>Pick one damage type early, build one carry, get free Clause as tank, and use stamina on content that drops gear for your carry.</p></div>
+  </div>
+</section>
+
+<!-- HEROES GALLERY -->
+<section id="heroes">
+  <h2>All Heroes</h2>
+  <div class="filters cls-btns" id="clsFilters"><input id="hsearch" placeholder="🔍 Search hero or UW…"></div>
+  <p style="color:var(--muted);font-size:13px">Click a hero to see their Unique Weapon (max-star effect) and Unique Treasures.</p>
+  <div class="gallery" id="heroGallery"></div>
+</section>
+
+<!-- ARTIFACTS GALLERY -->
+<section id="artifacts">
+  <h2>Artifacts</h2>
+  <div class="filters"><input id="asearch" placeholder="🔍 Search artifact or effect…"></div>
+  <p style="color:var(--muted);font-size:13px">Click an artifact for its max-level effect.</p>
+  <div class="gallery" id="artGallery"></div>
+</section>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<!-- LINKS -->
+<section id="links">
+  <h2>Resources (Archived Community Hubs)</h2>
+  <div class="card"><ul>
+    <li><a href="https://kingsraid.shodyra.com/" target="_blank">kingsraid.shodyra.com</a> — fan database (source of the hero, UW and artifact images on this page).</li>
+    <li><a href="https://www.reddit.com/r/Kings_Raid/" target="_blank">r/Kings_Raid</a> — sticky posts, the <i>Comprehensive King's Raid Beginner's Guide</i> (Google Doc), Masaki's reference handbook, team-building guides.</li>
+    <li><a href="https://kings-raid.fandom.com/" target="_blank">King's Raid Fandom Wiki</a> — skill multipliers, UW/UT, transcendence perks per hero, lore.</li>
+    <li><a href="https://namu.wiki/w/%ED%82%B9%EC%8A%A4%EB%A0%88%EC%9D%B4%EB%93%9C" target="_blank">Namu Wiki (Korean)</a> — very detailed KR-side data.</li>
+    <li>Community Google-Sheet tier lists (e.g. Hyuroki's) — search "King's Raid tier list" in r/Kings_Raid.</li>
+    <li>YouTube: search "King's Raid [boss name] guide" for video runs of World Bosses and Dragons.</li>
+  </ul></div>
+</section>
+</main>
+
+<footer>Fan-made archive · compiled 2026 · King's Raid © Vespa. Information synthesized from community sources and may contain inaccuracies.</footer>
+
+<script src="data.js"></script>
+<script>
+  const H = window.KR_HEROES || [], A = window.KR_ARTIFACTS || [];
+  const byName = {}; H.forEach(h => byName[h.name.toLowerCase()] = h);
+  const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // portraits on tier cards & team slots
+  document.querySelectorAll('.hero h4').forEach(h4 => {
+    const names = h4.textContent.replace('*','').split('/').map(s => s.trim().toLowerCase());
+    const imgs = names.map(n => byName[n]).filter(h => h && h.img);
+    if (!imgs.length) return;
+    const wrap = document.createElement('div'); wrap.className = 'portraits';
+    imgs.forEach(h => { const i = document.createElement('img'); i.src = h.img; i.title = h.name + (h.cls ? ' (' + h.cls + ')' : ''); i.style.cursor='pointer'; i.onclick = () => showHero(h); wrap.appendChild(i); });
+    h4.parentElement.insertBefore(wrap, h4);
+    const cls = [...new Set(imgs.map(h => h.cls).filter(Boolean))];
+    if (cls.length) { const t = document.createElement('span'); t.className = 'tag t-role'; t.textContent = cls.join(' / '); h4.after(t); }
+  });
+  // modal
+  const modal = document.getElementById('modal'), box = document.getElementById('modalBox');
+  modal.onclick = e => { if (e.target === modal) modal.classList.remove('show'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('show'); });
+  function showHero(h) {
+    box.innerHTML = `${h.img ? `<img src="${h.img}">` : ''}<h3 style="margin-top:0;color:var(--gold)">${esc(h.name)}</h3><span class="tag t-role">${esc(h.cls)}</span>` +
+      (h.uw ? `<div class="uwbox">${h.uwImg ? `<img src="${h.uwImg}">` : ''}<div><b>UW: ${esc(h.uw)}</b><div style="font-size:13px;color:#c8cbd3">${esc(h.uwDesc)}</div></div></div>` : '') +
+      (h.uts && h.uts.length ? `<div style="margin-top:10px"><b>Unique Treasures:</b><ul>${h.uts.map((u, i) => `<li>S${i + 1}: ${esc(u)}</li>`).join('')}</ul></div>` : '') +
+      `<p style="font-size:12px;color:var(--muted)">Press Esc or click outside to close.</p>`;
+    modal.classList.add('show');
+  }
+  function showArt(a) {
+    box.innerHTML = `${a.img ? `<img src="${a.img}">` : ''}<h3 style="margin-top:0;color:var(--gold)">${esc(a.name)}</h3><p style="font-size:14px">${esc(a.desc)}</p><p style="font-size:12px;color:var(--muted)">Effect shown at max enhancement.</p>`;
+    modal.classList.add('show');
+  }
+  // hero gallery
+  let hcls = 'all';
+  const classes = [...new Set(H.map(h => h.cls).filter(Boolean))].sort();
+  const cf = document.getElementById('clsFilters');
+  ['all', ...classes].forEach(c => { const b = document.createElement('button'); b.textContent = c; if (c === 'all') b.classList.add('on');
+    b.onclick = () => { cf.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); hcls = c; renderHeroes(); }; cf.appendChild(b); });
+  function renderHeroes() {
+    const q = document.getElementById('hsearch').value.toLowerCase(), g = document.getElementById('heroGallery'); g.innerHTML = '';
+    H.filter(h => (hcls === 'all' || h.cls === hcls) && (h.name + ' ' + (h.uw || '')).toLowerCase().includes(q)).forEach(h => {
+      const d = document.createElement('div'); d.className = 'gcard';
+      d.innerHTML = `<img class="main" src="${h.img || ''}" alt="" loading="lazy"><div class="nm">${esc(h.name)}</div><div class="cl">${esc(h.cls)}</div>` +
+        (h.uw ? `<div class="uwrow">${h.uwImg ? `<img src="${h.uwImg}" loading="lazy">` : ''}<span>${esc(h.uw)}</span></div>` : '');
+      d.onclick = () => showHero(h); g.appendChild(d); });
+  }
+  function renderArts() {
+    const q = document.getElementById('asearch').value.toLowerCase(), g = document.getElementById('artGallery'); g.innerHTML = '';
+    A.filter(a => (a.name + ' ' + (a.desc || '')).toLowerCase().includes(q)).forEach(a => {
+      const d = document.createElement('div'); d.className = 'gcard';
+      d.innerHTML = `<img class="main" src="${a.img || ''}" alt="" loading="lazy"><div class="nm" style="font-size:13px">${esc(a.name)}</div>`;
+      d.onclick = () => showArt(a); g.appendChild(d); });
+  }
+  document.getElementById('hsearch').oninput = renderHeroes;
+  document.getElementById('asearch').oninput = renderArts;
+  renderHeroes(); renderArts();
+
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  let filter='all';
+  const apply=()=>{const q=document.getElementById('search').value.toLowerCase();
+    document.querySelectorAll('.hero').forEach(h=>{
+      const okT=filter==='all'||h.dataset.type===filter||(filter!=='any'&&h.querySelector('.t-any')&&false);
+      const okQ=h.textContent.toLowerCase().includes(q);
+      h.style.display=(okT&&okQ)?'':'none';});};
+  document.getElementById('search').oninput=apply;
+  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');filter=b.dataset.f;apply();});
+</script>
+</body>
+</html>
