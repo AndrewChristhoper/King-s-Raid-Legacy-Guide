@@ -6,12 +6,6 @@ An offline web guide for **King's Raid** (Vespa, 2017 – early 2025). It collec
 ### Web (Offline)
 Open `index.html` in any browser. It needs no server or internet connection because all images are stored locally.
 
-### Android APK
-You can build an offline Android WebView APK (`kings-raid-guide.apk`) using `build-apk.ps1` (requires Java JDK and Android SDK Build-Tools 34 / Platform 34 at `C:\Android`):
-```powershell
-powershell -ExecutionPolicy Bypass -File build-apk.ps1
-```
-
 ## Contents (tabs)
 | Tab | What's inside |
 |---|---|
